@@ -505,8 +505,9 @@ export default function Home() {
           ) : events.length === 0 ? (
             <p className="text-center text-gray-400">No events yet.</p>
           ) : (
-            <div className="space-y-8">
-              {events.map((event) => (
+            <>
+              <div className="space-y-8">
+                {events.slice(0, 3).map((event) => (
                 <div
                   key={event.id}
                   className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 hover:shadow-md transition-shadow"
@@ -589,7 +590,17 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-            </div>
+              </div>
+              <div className="text-center mt-10">
+                <Link
+                  to="/events"
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-white transition-opacity hover:opacity-90 shadow-sm"
+                  style={{ backgroundColor: theme.primary }}
+                >
+                  View All Events <ChevronRight size={17} />
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </section>
@@ -613,37 +624,48 @@ export default function Home() {
           ) : gallery.length === 0 ? (
             <p className="text-center text-gray-400">No gallery images yet.</p>
           ) : (
-            <div
-              className={`grid gap-5 ${
-                gallery.length <= 2
-                  ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto'
-                  : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-              }`}
-            >
-              {gallery.map((img, idx) => (
-                <button
-                  key={img.id}
-                  type="button"
-                  onClick={() => openLightbox(gallery, idx)}
-                  className="group relative overflow-hidden rounded-2xl border border-gray-200 shadow-xs hover:shadow-lg transition-all text-left cursor-pointer aspect-[4/3]"
-                >
-                  <img
-                    src={img.imageUrl}
-                    alt={img.caption || 'Gallery image'}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex flex-col justify-end p-4">
-                    <div className="flex items-end justify-between gap-2">
-                      <p className="text-white text-sm font-medium line-clamp-2">
-                        {img.caption || 'ISMAA Mumbai Gallery'}
-                      </p>
-                      <ZoomIn size={16} className="text-white/80 shrink-0" />
+            <>
+              <div
+                className={`grid gap-5 ${
+                  gallery.length <= 2
+                    ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto'
+                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                }`}
+              >
+                {gallery.slice(0, 6).map((img, idx) => (
+                  <button
+                    key={img.id}
+                    type="button"
+                    onClick={() => openLightbox(gallery, idx)}
+                    className="group relative overflow-hidden rounded-2xl border border-gray-200 shadow-xs hover:shadow-lg transition-all text-left cursor-pointer aspect-[4/3]"
+                  >
+                    <img
+                      src={img.imageUrl}
+                      alt={img.caption || 'Gallery image'}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex flex-col justify-end p-4">
+                      <div className="flex items-end justify-between gap-2">
+                        <p className="text-white text-sm font-medium line-clamp-2">
+                          {img.caption || 'ISMAA Mumbai Gallery'}
+                        </p>
+                        <ZoomIn size={16} className="text-white/80 shrink-0" />
+                      </div>
                     </div>
-                  </div>
-                </button>
-              ))}
-            </div>
+                  </button>
+                ))}
+              </div>
+              <div className="text-center mt-10">
+                <Link
+                  to="/gallery"
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-white transition-opacity hover:opacity-90 shadow-sm"
+                  style={{ backgroundColor: theme.primary }}
+                >
+                  View Full Gallery <ChevronRight size={17} />
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </section>

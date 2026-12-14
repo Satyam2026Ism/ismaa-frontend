@@ -8,8 +8,8 @@ const NAV_ITEMS = [
   { label: 'Home', id: 'home', href: '/#home' },
   { label: 'About', id: 'about', href: '/#about' },
   { label: 'Committee', id: 'committee', href: '/#committee' },
-  { label: 'Events', id: 'events', href: '/#events' },
-  { label: 'Gallery', id: 'gallery', href: '/#gallery' },
+  { label: 'Events', to: '/events' },
+  { label: 'Gallery', to: '/gallery' },
   { label: 'Archives', id: 'archives', href: '/#archives' },
   { label: 'Members', to: '/members' },
   { label: 'Chapters', to: '/chapters' },
@@ -38,7 +38,7 @@ export default function PublicNavbar() {
         return
       }
 
-      const sectionIds = ['hotel', 'chapters', 'archives', 'gallery', 'events', 'committee', 'about', 'home']
+      const sectionIds = ['hotel', 'chapters', 'archives', 'committee', 'about', 'home']
       for (const id of sectionIds) {
         const el = document.getElementById(id)
         if (el) {

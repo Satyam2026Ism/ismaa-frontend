@@ -4,6 +4,8 @@ import { scrollToSectionId } from './utils/scroll'
 import Home           from './pages/Home'
 import Members        from './pages/Members'
 import Chapters       from './pages/Chapters'
+import Events         from './pages/Events'
+import Gallery        from './pages/Gallery'
 import Login          from './pages/admin/Login'
 import Dashboard      from './pages/admin/Dashboard'
 import AdminMembers   from './pages/admin/AdminMembers'
@@ -87,6 +89,8 @@ export default function App() {
       <Routes>
         {/* Public routes */}
         <Route path="/"         element={<Home />} />
+        <Route path="/events"   element={<Events />} />
+        <Route path="/gallery"  element={<Gallery />} />
         <Route path="/members"  element={<Members />} />
         <Route path="/chapters" element={<Chapters />} />
 
