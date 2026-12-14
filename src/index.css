@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  --color-primary: #a00026;
+  --color-accent: #efc147;
+  --color-dark: #3d0011;
+  --color-primary-light: #f7d6de;
+  --color-accent-light: #fdf3d0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* compensate for fixed header */
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+body {
+  color: #1f2937;
+  background-color: #ffffff;
+}
