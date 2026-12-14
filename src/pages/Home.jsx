@@ -85,14 +85,14 @@ function CommitteeCard({ member, featured = false }) {
       style={featured ? { borderColor: `${theme.accent}` } : undefined}
     >
       <div
-        className="h-60 overflow-hidden relative flex items-center justify-center"
+        className="h-64 p-4 overflow-hidden relative flex items-center justify-center border-b border-gray-100"
         style={{ backgroundColor: theme.surface }}
       >
         {member.photoUrl ? (
           <img
             src={member.photoUrl}
             alt={member.name}
-            className="w-full h-full object-cover object-top"
+            className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-sm ring-1 ring-black/10 bg-white"
             loading="lazy"
           />
         ) : (
@@ -107,18 +107,22 @@ function CommitteeCard({ member, featured = false }) {
             {member.name?.charAt(0) ?? '?'}
           </div>
         )}
-        {member.post && (
-          <span
-            className="absolute bottom-3 left-3 text-xs font-bold px-3 py-1 rounded-full shadow-sm"
-            style={{ backgroundColor: theme.dark, color: theme.accent }}
-          >
-            {member.post}
-          </span>
-        )}
       </div>
 
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
+          {member.post && (
+            <span
+              className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2.5"
+              style={
+                featured
+                  ? { backgroundColor: theme.dark, color: theme.accent }
+                  : { backgroundColor: theme.primaryLight, color: theme.primary }
+              }
+            >
+              {member.post}
+            </span>
+          )}
           <h3 className="font-bold text-lg leading-snug" style={{ color: theme.dark }}>
             {member.name}
           </h3>

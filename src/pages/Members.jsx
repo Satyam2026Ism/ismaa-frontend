@@ -715,7 +715,7 @@ export default function Members() {
                 <img
                   src={selected.photoUrl}
                   alt={selected.name}
-                  className="w-20 h-20 rounded-2xl object-cover object-top border-2 shrink-0"
+                  className="w-24 h-24 rounded-2xl object-contain bg-white/95 p-0.5 border-2 shrink-0"
                   style={{ borderColor: theme.accent }}
                 />
               ) : (
